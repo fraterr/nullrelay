@@ -77,3 +77,7 @@ English by default. French, Italian, Spanish, Russian, and German are available 
 ## Status
 
 This is an independent project and has not been audited by a third party. Review the code before relying on it for anything sensitive.
+
+## License
+
+[MIT](LICENSE)
