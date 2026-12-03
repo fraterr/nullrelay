@@ -59,7 +59,7 @@ When you load the page from a website, you are trusting that host to serve the r
 Current SHA-256 of `index.html`:
 
 ```
-1112a280aa69dc5c1b0b9a315fdda646fea56048726fbd9a9682e58cd154d140
+17018c045d50dc90b9239fb4ba6efc21422ea3d6df57c71f2e903b517c4200a1
 ```
 
 Check it with `sha256sum index.html` (Linux, Git Bash), `shasum -a 256 index.html` (macOS), or `Get-FileHash index.html` (PowerShell).

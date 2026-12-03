@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W8fbTt6d6cYPKMuSrNKOFe2OeYYZIhUUJlrytzSlKT4='; style-src 'sha256-6D1SvSMnc326vbk8Kw9wPGbK7gEfnJREqxuBzOfnEYk='; img-src data: blob:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qz4dN5N1E5Clnv9iNcI1evmB1ATTRUURDhveuopH4Ng='; style-src 'sha256-jpb0DhpSVW4AaIWRNEw6Bxi5MhssIqyiwsI+5wkRYpg='; img-src data: blob:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>NULLRELAY — direct encrypted file exchange</title>
 <style>
@@ -85,6 +85,8 @@
   li{margin:8px 0}
   details li{padding-left:16px;position:relative;color:#9aa6b4;font-size:13px}
   details li::before{content:">";position:absolute;left:0;color:var(--acc)}
+  button.sec.done,button.sec.done:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-dim);box-shadow:0 0 10px var(--acc-dim)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   #log{font-size:12px;color:var(--mut);max-height:170px;overflow:auto;white-space:pre-wrap;margin-top:10px}
   @media (max-width:520px){.sas{font-size:26px}.brand{font-size:20px}ol.steps{font-size:10px;letter-spacing:.08em}}
   @media (prefers-reduced-motion:reduce){.brand i{animation:none}*{transition:none!important}}
@@ -200,6 +202,7 @@
   <details>
     <summary data-i18n="log.title"></summary>
     <div id="log"></div>
+    <span id="live" class="sr" role="status" aria-live="polite"></span>
   </details>
 </main>
 
@@ -224,7 +227,7 @@ en: {
   "btn.copyCode": "Copy code", "btn.copyLink": "Copy as link",
   "host.answerLabel": "Paste the reply code they send back", "btn.connect": "Connect",
   "guest.title": "Reply to the invite", "guest.offerLabel": "Paste the invite code", "btn.answer": "Generate reply",
-  "guest.answerLabel": "Send this code back to the person who invited you", "btn.copyAnswer": "Copy reply",
+  "guest.answerLabel": "Send this code back to the person who invited you", "btn.copyAnswer": "Copy reply", "btn.copied": "✓ Copied",
   "verify.title": "Check that nobody is in the middle",
   "verify.note": "Read this code aloud to each other, by phone or in person, not in the same chat used for the invites. If it is identical on both screens, the connection runs directly between the two of you.",
   "btn.match": "It matches", "btn.nomatch": "It does not match",
@@ -260,7 +263,7 @@ en: {
   "e.peerMismatch": "The other person reports that the verification code does NOT match. Connection aborted: someone may be in the middle.",
   "e.youMismatch": "You reported that the code does not match. Connection aborted and keys wiped. Send nothing and start over, preferably on another network.",
   "e.incomplete": "Incomplete file: transfer aborted", "e.oversize": "The received file exceeds the declared size",
-  "e.unsupported": "This browser lacks the required features (WebRTC, WebCrypto). Use a recent Firefox, Chrome, Edge or Safari, opening the page from https:// or from a local file.",
+  "e.copy": "The browser blocked the clipboard. Select the text and copy it with Ctrl+C (Cmd+C on Mac).", "e.unsupported": "This browser lacks the required features (WebRTC, WebCrypto). Use a recent Firefox, Chrome, Edge or Safari, opening the page from https:// or from a local file.",
   "e.raw": "{m}",
   "l.invite": "Invite created ({n} characters)", "l.answerOk": "Reply accepted, connecting…", "l.reply": "Reply generated", "l.conn": "Connection: {s}",
   "l.open": "Direct channel open", "l.path": "Path: local {a} ↔ remote {b} (direct, no relay)", "l.keys": "Keys agreed. Waiting for the verification code comparison.",
@@ -283,7 +286,7 @@ fr: {
   "btn.copyCode": "Copier le code", "btn.copyLink": "Copier comme lien",
   "host.answerLabel": "Collez ici le code de réponse reçu en retour", "btn.connect": "Connecter",
   "guest.title": "Répondez à l'invitation", "guest.offerLabel": "Collez le code d'invitation", "btn.answer": "Générer la réponse",
-  "guest.answerLabel": "Renvoyez ce code à la personne qui vous a invité", "btn.copyAnswer": "Copier la réponse",
+  "guest.answerLabel": "Renvoyez ce code à la personne qui vous a invité", "btn.copyAnswer": "Copier la réponse", "btn.copied": "✓ Copié",
   "verify.title": "Vérifiez que personne n'est au milieu",
   "verify.note": "Lisez-vous ce code à voix haute, par téléphone ou en personne, pas dans la messagerie utilisée pour les invitations. S'il est identique sur les deux écrans, la connexion est directe entre vous deux.",
   "btn.match": "Il correspond", "btn.nomatch": "Il ne correspond pas",
@@ -319,7 +322,7 @@ fr: {
   "e.peerMismatch": "L'autre personne signale que le code de vérification NE correspond PAS. Connexion interrompue : quelqu'un s'est peut-être interposé.",
   "e.youMismatch": "Vous avez signalé que le code ne correspond pas. Connexion interrompue et clés effacées. N'envoyez rien et recommencez, de préférence sur un autre réseau.",
   "e.incomplete": "Fichier incomplet : transfert interrompu", "e.oversize": "Le fichier reçu dépasse la taille annoncée",
-  "e.unsupported": "Ce navigateur ne dispose pas des fonctions requises (WebRTC, WebCrypto). Utilisez une version récente de Firefox, Chrome, Edge ou Safari, en ouvrant la page en https:// ou depuis un fichier local.",
+  "e.copy": "Le navigateur a bloqué le presse-papiers. Sélectionnez le texte et copiez-le avec Ctrl+C (Cmd+C sur Mac).", "e.unsupported": "Ce navigateur ne dispose pas des fonctions requises (WebRTC, WebCrypto). Utilisez une version récente de Firefox, Chrome, Edge ou Safari, en ouvrant la page en https:// ou depuis un fichier local.",
   "e.raw": "{m}",
   "l.invite": "Invitation créée ({n} caractères)", "l.answerOk": "Réponse acceptée, connexion en cours…", "l.reply": "Réponse générée", "l.conn": "Connexion : {s}",
   "l.open": "Canal direct ouvert", "l.path": "Chemin : local {a} ↔ distant {b} (direct, sans relais)", "l.keys": "Clés négociées. En attente de la comparaison du code de vérification.",
@@ -342,7 +345,7 @@ it: {
   "btn.copyCode": "Copia codice", "btn.copyLink": "Copia come link",
   "host.answerLabel": "Incolla qui il codice di risposta che ti rimanda", "btn.connect": "Connetti",
   "guest.title": "Rispondi all'invito", "guest.offerLabel": "Incolla il codice invito", "btn.answer": "Genera risposta",
-  "guest.answerLabel": "Rimanda questo codice a chi ti ha invitato", "btn.copyAnswer": "Copia risposta",
+  "guest.answerLabel": "Rimanda questo codice a chi ti ha invitato", "btn.copyAnswer": "Copia risposta", "btn.copied": "✓ Copiato",
   "verify.title": "Verifica che nessuno sia in mezzo",
   "verify.note": "Leggetevi questo codice ad alta voce, per telefono o di persona, non nella stessa chat usata per gli inviti. Se è identico su entrambi gli schermi, la connessione è diretta tra voi due.",
   "btn.match": "Coincide", "btn.nomatch": "Non coincide",
@@ -378,7 +381,7 @@ it: {
   "e.peerMismatch": "L'altra persona segnala che il codice di verifica NON coincide. Connessione interrotta: qualcuno potrebbe essersi messo in mezzo.",
   "e.youMismatch": "Hai segnalato che il codice non coincide. Connessione interrotta e chiavi cancellate. Non inviare nulla e ricomincia, possibilmente su un'altra rete.",
   "e.incomplete": "File incompleto: trasferimento interrotto", "e.oversize": "Il file ricevuto supera la dimensione dichiarata",
-  "e.unsupported": "Questo browser non ha le funzioni necessarie (WebRTC, WebCrypto). Usa una versione recente di Firefox, Chrome, Edge o Safari, aprendo la pagina da https:// o da file locale.",
+  "e.copy": "Il browser ha bloccato gli appunti. Seleziona il testo e copialo con Ctrl+C (Cmd+C su Mac).", "e.unsupported": "Questo browser non ha le funzioni necessarie (WebRTC, WebCrypto). Usa una versione recente di Firefox, Chrome, Edge o Safari, aprendo la pagina da https:// o da file locale.",
   "e.raw": "{m}",
   "l.invite": "Invito creato ({n} caratteri)", "l.answerOk": "Risposta accettata, connessione in corso…", "l.reply": "Risposta generata", "l.conn": "Connessione: {s}",
   "l.open": "Canale diretto aperto", "l.path": "Percorso: locale {a} ↔ remoto {b} (diretto, nessun inoltro)", "l.keys": "Chiavi concordate. In attesa del confronto del codice di verifica.",
@@ -401,7 +404,7 @@ es: {
   "btn.copyCode": "Copiar código", "btn.copyLink": "Copiar como enlace",
   "host.answerLabel": "Pega aquí el código de respuesta que te devuelva", "btn.connect": "Conectar",
   "guest.title": "Responde a la invitación", "guest.offerLabel": "Pega el código de invitación", "btn.answer": "Generar respuesta",
-  "guest.answerLabel": "Devuelve este código a quien te invitó", "btn.copyAnswer": "Copiar respuesta",
+  "guest.answerLabel": "Devuelve este código a quien te invitó", "btn.copyAnswer": "Copiar respuesta", "btn.copied": "✓ Copiado",
   "verify.title": "Comprueba que no hay nadie en medio",
   "verify.note": "Leeos este código en voz alta, por teléfono o en persona, no en el mismo chat usado para las invitaciones. Si es idéntico en ambas pantallas, la conexión es directa entre vosotros dos.",
   "btn.match": "Coincide", "btn.nomatch": "No coincide",
@@ -437,7 +440,7 @@ es: {
   "e.peerMismatch": "La otra persona indica que el código de verificación NO coincide. Conexión interrumpida: puede que alguien se haya puesto en medio.",
   "e.youMismatch": "Has indicado que el código no coincide. Conexión interrumpida y claves borradas. No envíes nada y empieza de nuevo, a ser posible en otra red.",
   "e.incomplete": "Archivo incompleto: transferencia interrumpida", "e.oversize": "El archivo recibido supera el tamaño declarado",
-  "e.unsupported": "Este navegador no tiene las funciones necesarias (WebRTC, WebCrypto). Usa una versión reciente de Firefox, Chrome, Edge o Safari, abriendo la página desde https:// o desde un archivo local.",
+  "e.copy": "El navegador bloqueó el portapapeles. Selecciona el texto y cópialo con Ctrl+C (Cmd+C en Mac).", "e.unsupported": "Este navegador no tiene las funciones necesarias (WebRTC, WebCrypto). Usa una versión reciente de Firefox, Chrome, Edge o Safari, abriendo la página desde https:// o desde un archivo local.",
   "e.raw": "{m}",
   "l.invite": "Invitación creada ({n} caracteres)", "l.answerOk": "Respuesta aceptada, conectando…", "l.reply": "Respuesta generada", "l.conn": "Conexión: {s}",
   "l.open": "Canal directo abierto", "l.path": "Ruta: local {a} ↔ remoto {b} (directa, sin retransmisión)", "l.keys": "Claves acordadas. Esperando la comparación del código de verificación.",
@@ -460,7 +463,7 @@ ru: {
   "btn.copyCode": "Копировать код", "btn.copyLink": "Копировать как ссылку",
   "host.answerLabel": "Вставьте сюда ответный код от собеседника", "btn.connect": "Подключиться",
   "guest.title": "Ответьте на приглашение", "guest.offerLabel": "Вставьте код приглашения", "btn.answer": "Создать ответ",
-  "guest.answerLabel": "Отправьте этот код тому, кто вас пригласил", "btn.copyAnswer": "Копировать ответ",
+  "guest.answerLabel": "Отправьте этот код тому, кто вас пригласил", "btn.copyAnswer": "Копировать ответ", "btn.copied": "✓ Скопировано",
   "verify.title": "Убедитесь, что между вами никого нет",
   "verify.note": "Прочитайте этот код друг другу вслух, по телефону или лично, но не в том чате, где пересылали приглашения. Если он одинаков на обоих экранах, соединение идёт напрямую между вами.",
   "btn.match": "Совпадает", "btn.nomatch": "Не совпадает",
@@ -496,7 +499,7 @@ ru: {
   "e.peerMismatch": "Собеседник сообщает, что код проверки НЕ совпадает. Соединение прервано: возможно, кто-то вклинился между вами.",
   "e.youMismatch": "Вы сообщили, что код не совпадает. Соединение прервано, ключи стёрты. Ничего не отправляйте и начните заново, желательно в другой сети.",
   "e.incomplete": "Файл неполон: передача прервана", "e.oversize": "Полученный файл превышает заявленный размер",
-  "e.unsupported": "В этом браузере нет необходимых функций (WebRTC, WebCrypto). Используйте свежую версию Firefox, Chrome, Edge или Safari и откройте страницу по https:// или из локального файла.",
+  "e.copy": "Браузер заблокировал буфер обмена. Выделите текст и скопируйте его сочетанием Ctrl+C (Cmd+C на Mac).", "e.unsupported": "В этом браузере нет необходимых функций (WebRTC, WebCrypto). Используйте свежую версию Firefox, Chrome, Edge или Safari и откройте страницу по https:// или из локального файла.",
   "e.raw": "{m}",
   "l.invite": "Приглашение создано (символов: {n})", "l.answerOk": "Ответ принят, подключение…", "l.reply": "Ответ создан", "l.conn": "Соединение: {s}",
   "l.open": "Прямой канал открыт", "l.path": "Маршрут: локальный {a} ↔ удалённый {b} (напрямую, без ретрансляции)", "l.keys": "Ключи согласованы. Ожидание сравнения кода проверки.",
@@ -519,7 +522,7 @@ de: {
   "btn.copyCode": "Code kopieren", "btn.copyLink": "Als Link kopieren",
   "host.answerLabel": "Fügen Sie hier den zurückgesendeten Antwortcode ein", "btn.connect": "Verbinden",
   "guest.title": "Auf die Einladung antworten", "guest.offerLabel": "Einladungscode einfügen", "btn.answer": "Antwort erzeugen",
-  "guest.answerLabel": "Senden Sie diesen Code an die Person zurück, die Sie eingeladen hat", "btn.copyAnswer": "Antwort kopieren",
+  "guest.answerLabel": "Senden Sie diesen Code an die Person zurück, die Sie eingeladen hat", "btn.copyAnswer": "Antwort kopieren", "btn.copied": "✓ Kopiert",
   "verify.title": "Prüfen Sie, dass niemand dazwischen ist",
   "verify.note": "Lesen Sie sich diesen Code gegenseitig laut vor, am Telefon oder persönlich, nicht in dem Chat, der für die Einladungen verwendet wurde. Ist er auf beiden Bildschirmen identisch, läuft die Verbindung direkt zwischen Ihnen beiden.",
   "btn.match": "Stimmt überein", "btn.nomatch": "Stimmt nicht überein",
@@ -555,7 +558,7 @@ de: {
   "e.peerMismatch": "Die andere Person meldet, dass der Prüfcode NICHT übereinstimmt. Verbindung abgebrochen: Möglicherweise hat sich jemand dazwischengeschaltet.",
   "e.youMismatch": "Sie haben gemeldet, dass der Code nicht übereinstimmt. Verbindung abgebrochen, Schlüssel gelöscht. Senden Sie nichts und beginnen Sie neu, möglichst in einem anderen Netz.",
   "e.incomplete": "Datei unvollständig: Übertragung abgebrochen", "e.oversize": "Die empfangene Datei überschreitet die angegebene Größe",
-  "e.unsupported": "Diesem Browser fehlen die nötigen Funktionen (WebRTC, WebCrypto). Verwenden Sie eine aktuelle Version von Firefox, Chrome, Edge oder Safari und öffnen Sie die Seite über https:// oder als lokale Datei.",
+  "e.copy": "Der Browser hat die Zwischenablage blockiert. Markieren Sie den Text und kopieren Sie ihn mit Strg+C (Cmd+C auf dem Mac).", "e.unsupported": "Diesem Browser fehlen die nötigen Funktionen (WebRTC, WebCrypto). Verwenden Sie eine aktuelle Version von Firefox, Chrome, Edge oder Safari und öffnen Sie die Seite über https:// oder als lokale Datei.",
   "e.raw": "{m}",
   "l.invite": "Einladung erstellt ({n} Zeichen)", "l.answerOk": "Antwort akzeptiert, Verbindung wird aufgebaut…", "l.reply": "Antwort erzeugt", "l.conn": "Verbindung: {s}",
   "l.open": "Direkter Kanal offen", "l.path": "Pfad: lokal {a} ↔ entfernt {b} (direkt, kein Relay)", "l.keys": "Schlüssel ausgehandelt. Warten auf den Vergleich des Prüfcodes.",
@@ -930,16 +933,40 @@ async function pump(){
 /* ---------- UI wiring ---------- */
 function guard(fn){ return () => { show('err', false); Promise.resolve().then(fn).catch(e => { if (pc || dc) fatal(e); else showErr(e); }); }; }
 function guardSoft(fn){ return () => { show('err', false); Promise.resolve().then(fn).catch(showErr); }; }
-async function copy(text){ await navigator.clipboard.writeText(text); log('l.copied'); }
+const copyTimers = new Map();
+function copyFallback(text){
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', ''); ta.className = 'sr';
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch {}
+  ta.remove();
+  return ok;
+}
+async function copy(btn, text){
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch {}
+  if (!ok && !copyFallback(text)) throw new E('e.copy');
+  log('l.copied');
+  const k = btn.dataset.orig || btn.dataset.i18n;
+  btn.dataset.orig = k; btn.dataset.i18n = 'btn.copied';
+  btn.textContent = t('btn.copied'); btn.classList.add('done');
+  const live = $('live'); live.textContent = '';
+  setTimeout(() => { live.textContent = t('l.copied'); }, 30);
+  clearTimeout(copyTimers.get(btn));
+  copyTimers.set(btn, setTimeout(() => {
+    btn.dataset.i18n = k; delete btn.dataset.orig;
+    btn.textContent = t(k); btn.classList.remove('done');
+  }, 1800));
+}
 
 $('stun').onchange = () => show('stunCustom', $('stun').value === 'custom');
 $('btnHost').onclick = guard(startHost);
 $('btnGuest').onclick = guard(startGuest);
 $('btnConnect').onclick = guardSoft(connectHost);
 $('btnAnswer').onclick = guardSoft(answerGuest);
-$('copyOffer').onclick = guardSoft(() => copy($('offerOut').value));
-$('copyLink').onclick = guardSoft(() => copy(location.href.split('#')[0] + '#o=' + $('offerOut').value));
-$('copyAnswer').onclick = guardSoft(() => copy($('answerOut').value));
+$('copyOffer').onclick = guardSoft(() => copy($('copyOffer'), $('offerOut').value));
+$('copyLink').onclick = guardSoft(() => copy($('copyLink'), location.href.split('#')[0] + '#o=' + $('offerOut').value));
+$('copyAnswer').onclick = guardSoft(() => copy($('copyAnswer'), $('answerOut').value));
 $('btnMatch').onclick = guard(async () => { $('btnMatch').disabled = $('btnNoMatch').disabled = true; okLocal = true; await sendCtrl({ t: 'verified' }); updateVerify(); });
 $('btnNoMatch').onclick = guard(async () => { try { await sendCtrl({ t: 'mismatch' }); } catch {} fatal(new E('e.youMismatch')); });
 $('btnAccept').onclick = guard(() => answerIncoming(true));
