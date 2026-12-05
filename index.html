@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/Tr7sfLmUn9bfOb8z/S6Yu4XLsE01ftJSXSycptxiIk='; style-src 'sha256-jpb0DhpSVW4AaIWRNEw6Bxi5MhssIqyiwsI+5wkRYpg='; img-src data: blob:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-S34cyEkku1F2+UlZ06vFKkOqfwuLFNQS4JGSFRzip+o='; style-src 'sha256-jpb0DhpSVW4AaIWRNEw6Bxi5MhssIqyiwsI+5wkRYpg='; img-src data: blob:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>NULLRELAY — direct encrypted file exchange</title>
 <style>
@@ -266,7 +266,7 @@ en: {
   "e.incomplete": "Incomplete file: transfer aborted", "e.oversize": "The received file exceeds the declared size",
   "e.copy": "The browser blocked the clipboard. Select the text and copy it with Ctrl+C (Cmd+C on Mac).", "e.unsupported": "This browser lacks the required features (WebRTC, WebCrypto). Use a recent Firefox, Chrome, Edge or Safari, opening the page from https:// or from a local file.",
   "e.raw": "{m}",
-  "l.invite": "Invite created ({n} characters)", "l.answerOk": "Reply accepted, connecting…", "l.reply": "Reply generated", "l.conn": "Connection: {s}",
+  "l.invite": "Invite created ({n} characters)", "l.answerOk": "Reply accepted, connecting…", "l.reply": "Reply generated", "l.conn": "Connection: {s}", "l.candL": "My network paths: {c}", "l.candR": "Their network paths: {c}", "l.pairs": "Paths tried: {n}, working: {ok}{d}",
   "l.open": "Direct channel open", "l.path": "Path: local {a} ↔ remote {b} (direct, no relay)", "l.keys": "Keys agreed. Waiting for the verification code comparison.",
   "l.verified": "Verification complete: transfer enabled", "l.recv": "Received {name} ({n} authenticated blocks)", "l.sentf": "Sent {name}",
   "l.copied": "Copied to clipboard", "l.closed": "Session closed, keys wiped", "l.hash": "Invite read from the link (the # fragment is never sent to a server)", "l.err": "ERROR: {m}"
@@ -325,7 +325,7 @@ fr: {
   "e.incomplete": "Fichier incomplet : transfert interrompu", "e.oversize": "Le fichier reçu dépasse la taille annoncée",
   "e.copy": "Le navigateur a bloqué le presse-papiers. Sélectionnez le texte et copiez-le avec Ctrl+C (Cmd+C sur Mac).", "e.unsupported": "Ce navigateur ne dispose pas des fonctions requises (WebRTC, WebCrypto). Utilisez une version récente de Firefox, Chrome, Edge ou Safari, en ouvrant la page en https:// ou depuis un fichier local.",
   "e.raw": "{m}",
-  "l.invite": "Invitation créée ({n} caractères)", "l.answerOk": "Réponse acceptée, connexion en cours…", "l.reply": "Réponse générée", "l.conn": "Connexion : {s}",
+  "l.invite": "Invitation créée ({n} caractères)", "l.answerOk": "Réponse acceptée, connexion en cours…", "l.reply": "Réponse générée", "l.conn": "Connexion : {s}", "l.candL": "Mes chemins réseau : {c}", "l.candR": "Leurs chemins réseau : {c}", "l.pairs": "Chemins essayés : {n}, fonctionnels : {ok}{d}",
   "l.open": "Canal direct ouvert", "l.path": "Chemin : local {a} ↔ distant {b} (direct, sans relais)", "l.keys": "Clés négociées. En attente de la comparaison du code de vérification.",
   "l.verified": "Vérification terminée : transfert activé", "l.recv": "Reçu {name} ({n} blocs authentifiés)", "l.sentf": "Envoyé {name}",
   "l.copied": "Copié dans le presse-papiers", "l.closed": "Session fermée, clés effacées", "l.hash": "Invitation lue depuis le lien (le fragment # n'est jamais envoyé à un serveur)", "l.err": "ERREUR : {m}"
@@ -384,7 +384,7 @@ it: {
   "e.incomplete": "File incompleto: trasferimento interrotto", "e.oversize": "Il file ricevuto supera la dimensione dichiarata",
   "e.copy": "Il browser ha bloccato gli appunti. Seleziona il testo e copialo con Ctrl+C (Cmd+C su Mac).", "e.unsupported": "Questo browser non ha le funzioni necessarie (WebRTC, WebCrypto). Usa una versione recente di Firefox, Chrome, Edge o Safari, aprendo la pagina da https:// o da file locale.",
   "e.raw": "{m}",
-  "l.invite": "Invito creato ({n} caratteri)", "l.answerOk": "Risposta accettata, connessione in corso…", "l.reply": "Risposta generata", "l.conn": "Connessione: {s}",
+  "l.invite": "Invito creato ({n} caratteri)", "l.answerOk": "Risposta accettata, connessione in corso…", "l.reply": "Risposta generata", "l.conn": "Connessione: {s}", "l.candL": "I miei percorsi di rete: {c}", "l.candR": "I suoi percorsi di rete: {c}", "l.pairs": "Percorsi provati: {n}, funzionanti: {ok}{d}",
   "l.open": "Canale diretto aperto", "l.path": "Percorso: locale {a} ↔ remoto {b} (diretto, nessun inoltro)", "l.keys": "Chiavi concordate. In attesa del confronto del codice di verifica.",
   "l.verified": "Verifica completata: trasferimento abilitato", "l.recv": "Ricevuto {name} ({n} blocchi autenticati)", "l.sentf": "Inviato {name}",
   "l.copied": "Copiato negli appunti", "l.closed": "Sessione chiusa, chiavi cancellate", "l.hash": "Invito letto dal link (il frammento # non viene mai inviato a un server)", "l.err": "ERRORE: {m}"
@@ -443,7 +443,7 @@ es: {
   "e.incomplete": "Archivo incompleto: transferencia interrumpida", "e.oversize": "El archivo recibido supera el tamaño declarado",
   "e.copy": "El navegador bloqueó el portapapeles. Selecciona el texto y cópialo con Ctrl+C (Cmd+C en Mac).", "e.unsupported": "Este navegador no tiene las funciones necesarias (WebRTC, WebCrypto). Usa una versión reciente de Firefox, Chrome, Edge o Safari, abriendo la página desde https:// o desde un archivo local.",
   "e.raw": "{m}",
-  "l.invite": "Invitación creada ({n} caracteres)", "l.answerOk": "Respuesta aceptada, conectando…", "l.reply": "Respuesta generada", "l.conn": "Conexión: {s}",
+  "l.invite": "Invitación creada ({n} caracteres)", "l.answerOk": "Respuesta aceptada, conectando…", "l.reply": "Respuesta generada", "l.conn": "Conexión: {s}", "l.candL": "Mis rutas de red: {c}", "l.candR": "Sus rutas de red: {c}", "l.pairs": "Rutas probadas: {n}, funcionando: {ok}{d}",
   "l.open": "Canal directo abierto", "l.path": "Ruta: local {a} ↔ remoto {b} (directa, sin retransmisión)", "l.keys": "Claves acordadas. Esperando la comparación del código de verificación.",
   "l.verified": "Verificación completada: transferencia habilitada", "l.recv": "Recibido {name} ({n} bloques autenticados)", "l.sentf": "Enviado {name}",
   "l.copied": "Copiado al portapapeles", "l.closed": "Sesión cerrada, claves borradas", "l.hash": "Invitación leída del enlace (el fragmento # nunca se envía a un servidor)", "l.err": "ERROR: {m}"
@@ -502,7 +502,7 @@ ru: {
   "e.incomplete": "Файл неполон: передача прервана", "e.oversize": "Полученный файл превышает заявленный размер",
   "e.copy": "Браузер заблокировал буфер обмена. Выделите текст и скопируйте его сочетанием Ctrl+C (Cmd+C на Mac).", "e.unsupported": "В этом браузере нет необходимых функций (WebRTC, WebCrypto). Используйте свежую версию Firefox, Chrome, Edge или Safari и откройте страницу по https:// или из локального файла.",
   "e.raw": "{m}",
-  "l.invite": "Приглашение создано (символов: {n})", "l.answerOk": "Ответ принят, подключение…", "l.reply": "Ответ создан", "l.conn": "Соединение: {s}",
+  "l.invite": "Приглашение создано (символов: {n})", "l.answerOk": "Ответ принят, подключение…", "l.reply": "Ответ создан", "l.conn": "Соединение: {s}", "l.candL": "Мои сетевые пути: {c}", "l.candR": "Сетевые пути собеседника: {c}", "l.pairs": "Проверено путей: {n}, рабочих: {ok}{d}",
   "l.open": "Прямой канал открыт", "l.path": "Маршрут: локальный {a} ↔ удалённый {b} (напрямую, без ретрансляции)", "l.keys": "Ключи согласованы. Ожидание сравнения кода проверки.",
   "l.verified": "Проверка завершена: передача разрешена", "l.recv": "Получен {name} (аутентифицированных блоков: {n})", "l.sentf": "Отправлен {name}",
   "l.copied": "Скопировано в буфер обмена", "l.closed": "Сеанс закрыт, ключи стёрты", "l.hash": "Приглашение прочитано из ссылки (фрагмент # никогда не отправляется на сервер)", "l.err": "ОШИБКА: {m}"
@@ -561,7 +561,7 @@ de: {
   "e.incomplete": "Datei unvollständig: Übertragung abgebrochen", "e.oversize": "Die empfangene Datei überschreitet die angegebene Größe",
   "e.copy": "Der Browser hat die Zwischenablage blockiert. Markieren Sie den Text und kopieren Sie ihn mit Strg+C (Cmd+C auf dem Mac).", "e.unsupported": "Diesem Browser fehlen die nötigen Funktionen (WebRTC, WebCrypto). Verwenden Sie eine aktuelle Version von Firefox, Chrome, Edge oder Safari und öffnen Sie die Seite über https:// oder als lokale Datei.",
   "e.raw": "{m}",
-  "l.invite": "Einladung erstellt ({n} Zeichen)", "l.answerOk": "Antwort akzeptiert, Verbindung wird aufgebaut…", "l.reply": "Antwort erzeugt", "l.conn": "Verbindung: {s}",
+  "l.invite": "Einladung erstellt ({n} Zeichen)", "l.answerOk": "Antwort akzeptiert, Verbindung wird aufgebaut…", "l.reply": "Antwort erzeugt", "l.conn": "Verbindung: {s}", "l.candL": "Meine Netzwerkpfade: {c}", "l.candR": "Netzwerkpfade der Gegenseite: {c}", "l.pairs": "Versuchte Pfade: {n}, funktionierend: {ok}{d}",
   "l.open": "Direkter Kanal offen", "l.path": "Pfad: lokal {a} ↔ entfernt {b} (direkt, kein Relay)", "l.keys": "Schlüssel ausgehandelt. Warten auf den Vergleich des Prüfcodes.",
   "l.verified": "Prüfung abgeschlossen: Übertragung freigegeben", "l.recv": "Empfangen: {name} ({n} authentifizierte Blöcke)", "l.sentf": "Gesendet: {name}",
   "l.copied": "In die Zwischenablage kopiert", "l.closed": "Sitzung geschlossen, Schlüssel gelöscht", "l.hash": "Einladung aus dem Link gelesen (das #-Fragment wird nie an einen Server gesendet)", "l.err": "FEHLER: {m}"
@@ -687,6 +687,7 @@ function newPC(){
     // Before the channel has ever opened, "failed" usually means the other person has not pasted
     // the reply yet and the routers dropped the early checks. Keep the ICE agent alive so it can
     // recover when the other side starts checking, instead of tearing everything down.
+    if (s === 'failed') logPairs();
     if (s === 'failed' && !opened){
       setT($('wait'), 'w.wait'); show('wait');
       if (!graceTimer) graceTimer = setTimeout(() => { if (!opened && !closed) fatal(new E('e.connLost', { s: p.connectionState })); }, GRACE_MS);
@@ -710,6 +711,27 @@ async function releaseCands(){
   for (const c of h.list){ try { await pc.addIceCandidate({ candidate: c, sdpMid: h.mid, sdpMLineIndex: 0 }); } catch {} }
   try { await pc.addIceCandidate({ candidate: '', sdpMid: h.mid, sdpMLineIndex: 0 }); } catch {}
 }
+// Summarise ICE candidates by type only (no addresses), for the technical log.
+function candSummary(sdp){
+  const n = {};
+  for (const m of sdp.matchAll(/^a=candidate:\S+ \d+ (\S+) \d+ (\S+) \d+ typ (\S+)/gm)){
+    const addr = m[2], k = m[3] + (m[3] === 'host' ? (addr.endsWith('.local') ? '/mdns' : addr.includes(':') ? '/ipv6' : '/ipv4') : '') + (m[1].toLowerCase() === 'tcp' ? '/tcp' : '');
+    n[k] = (n[k] || 0) + 1;
+  }
+  const out = Object.entries(n).map(([k, v]) => k + '×' + v).join(' ');
+  return out || '—';
+}
+async function logPairs(){
+  try {
+    const st = await pc.getStats(); let tot = 0, ok = 0; const types = {}, c = {};
+    st.forEach(r => { if (r.type === 'local-candidate' || r.type === 'remote-candidate') c[r.id] = r; });
+    st.forEach(r => { if (r.type !== 'candidate-pair') return; tot++; if (r.state === 'succeeded') ok++;
+      const l = c[r.localCandidateId], m = c[r.remoteCandidateId];
+      const k = (l ? l.candidateType : '?') + '→' + (m ? m.candidateType : '?') + ':' + r.state; types[k] = (types[k] || 0) + 1; });
+    const d = Object.entries(types).map(([k, v]) => k + '×' + v).join(' ');
+    log('l.pairs', { n: tot, ok, d: d ? ' (' + d + ')' : '' });
+  } catch {}
+}
 function lockSettings(){ $('btnHost').disabled = $('btnGuest').disabled = $('stun').disabled = $('stunCustom').disabled = true; }
 
 async function startHost(){
@@ -723,12 +745,14 @@ async function startHost(){
   $('offerOut').value = code;
   $('copyOffer').disabled = $('copyLink').disabled = false;
   log('l.invite', { n: code.length });
+  log('l.candL', { c: candSummary(pc.localDescription.sdp) });
 }
 async function connectHost(){
   const sdp = await decodeCode($('answerIn').value, 'P2PA1.');
   $('btnConnect').disabled = true;
   await pc.setRemoteDescription({ type: 'answer', sdp });
   log('l.answerOk');
+  log('l.candR', { c: candSummary(sdp) });
 }
 function startGuest(){
   iceServers();
@@ -751,6 +775,8 @@ async function answerGuest(){
   $('answerOut').value = await encodeCode('P2PA1.', pc.localDescription.sdp);
   show('answerBox');
   log('l.reply');
+  log('l.candL', { c: candSummary(pc.localDescription.sdp) });
+  log('l.candR', { c: candSummary(sdp) });
   heldCands.timer = setTimeout(releaseCands, 20000);
 }
 
