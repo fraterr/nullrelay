@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qz4dN5N1E5Clnv9iNcI1evmB1ATTRUURDhveuopH4Ng='; style-src 'sha256-jpb0DhpSVW4AaIWRNEw6Bxi5MhssIqyiwsI+5wkRYpg='; img-src data: blob:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/Tr7sfLmUn9bfOb8z/S6Yu4XLsE01ftJSXSycptxiIk='; style-src 'sha256-jpb0DhpSVW4AaIWRNEw6Bxi5MhssIqyiwsI+5wkRYpg='; img-src data: blob:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>NULLRELAY — direct encrypted file exchange</title>
 <style>
@@ -112,6 +112,7 @@
   </ol>
 
   <div id="err" class="banner bad hidden" role="alert"></div>
+  <div id="wait" class="banner warn hidden" role="status"></div>
 
   <section class="panel" id="cardRole">
     <h2><span class="n">01</span><span data-i18n="s1.title"></span></h2>
@@ -255,7 +256,7 @@ en: {
   "log.title": "Technical log",
   "e.badCode": "Invalid code", "e.tooLong": "Code too long", "e.notInvite": "This is not an invite code", "e.notReply": "This is not a reply code",
   "e.corrupt": "Corrupt or incomplete code", "e.stun": "Invalid STUN address (it must start with stun:)",
-  "e.connLost": "Connection lost or impossible ({s}). If you are on different networks, make sure you chose “Internet”.",
+  "e.connLost": "Connection lost or impossible ({s}). Check that both of you chose “Internet”. Exchange the codes quickly: the reply should be pasted within a couple of minutes. Some networks (corporate, public or hotel Wi-Fi, some mobile carriers) block direct connections: in that case try a different network.", "w.wait": "Trying to reach the other person… The direct link is not up yet. Keep this page open: it keeps trying for up to 3 minutes. Make sure the reply code has been pasted on the inviter's side.",
   "e.peerClosed": "The other person closed the connection",
   "e.protocol": "Protocol violation ({d}). Connection aborted.",
   "e.commit": "The revealed key does not match the commitment: possible attack. Connection aborted.",
@@ -314,7 +315,7 @@ fr: {
   "log.title": "Journal technique",
   "e.badCode": "Code invalide", "e.tooLong": "Code trop long", "e.notInvite": "Ce n'est pas un code d'invitation", "e.notReply": "Ce n'est pas un code de réponse",
   "e.corrupt": "Code corrompu ou incomplet", "e.stun": "Adresse STUN invalide (elle doit commencer par stun:)",
-  "e.connLost": "Connexion perdue ou impossible ({s}). Si vous êtes sur des réseaux différents, vérifiez que vous avez choisi « Internet ».",
+  "e.connLost": "Connexion perdue ou impossible ({s}). Vérifiez que vous avez tous deux choisi « Internet ». Échangez les codes rapidement : la réponse doit être collée en quelques minutes. Certains réseaux (Wi-Fi d’entreprise, public ou d’hôtel, certains opérateurs mobiles) bloquent les connexions directes : essayez alors un autre réseau.", "w.wait": "Tentative de joindre l’autre personne… La liaison directe n’est pas encore établie. Gardez cette page ouverte : elle continue d’essayer pendant 3 minutes au maximum. Vérifiez que le code de réponse a bien été collé du côté de l’hôte.",
   "e.peerClosed": "L'autre personne a fermé la connexion",
   "e.protocol": "Violation du protocole ({d}). Connexion interrompue.",
   "e.commit": "La clé révélée ne correspond pas à l'engagement : attaque possible. Connexion interrompue.",
@@ -373,7 +374,7 @@ it: {
   "log.title": "Registro tecnico",
   "e.badCode": "Codice non valido", "e.tooLong": "Codice troppo lungo", "e.notInvite": "Questo non è un codice invito", "e.notReply": "Questo non è un codice di risposta",
   "e.corrupt": "Codice corrotto o incompleto", "e.stun": "Indirizzo STUN non valido (deve iniziare con stun:)",
-  "e.connLost": "Connessione persa o impossibile ({s}). Se siete su reti diverse, verifica di aver scelto «Internet».",
+  "e.connLost": "Connessione persa o impossibile ({s}). Controllate di aver scelto entrambi «Internet». Scambiate i codici in fretta: la risposta va incollata entro un paio di minuti. Alcune reti (Wi-Fi aziendali, pubbliche o di hotel, alcuni operatori mobili) bloccano i collegamenti diretti: in quel caso provate un'altra rete.", "w.wait": "Sto cercando di raggiungere l'altra persona… Il collegamento diretto non è ancora attivo. Tieni aperta questa pagina: continua a provare per un massimo di 3 minuti. Assicuratevi che il codice di risposta sia stato incollato da chi ha creato l'invito.",
   "e.peerClosed": "L'altra persona ha chiuso la connessione",
   "e.protocol": "Violazione del protocollo ({d}). Connessione interrotta.",
   "e.commit": "La chiave rivelata non corrisponde all'impegno: possibile attacco. Connessione interrotta.",
@@ -432,7 +433,7 @@ es: {
   "log.title": "Registro técnico",
   "e.badCode": "Código no válido", "e.tooLong": "Código demasiado largo", "e.notInvite": "Esto no es un código de invitación", "e.notReply": "Esto no es un código de respuesta",
   "e.corrupt": "Código dañado o incompleto", "e.stun": "Dirección STUN no válida (debe empezar por stun:)",
-  "e.connLost": "Conexión perdida o imposible ({s}). Si estáis en redes distintas, comprueba que has elegido «Internet».",
+  "e.connLost": "Conexión perdida o imposible ({s}). Comprobad que ambos habéis elegido «Internet». Intercambiad los códigos rápido: la respuesta debe pegarse en un par de minutos. Algunas redes (Wi-Fi de empresa, pública o de hotel, algunos operadores móviles) bloquean las conexiones directas: en ese caso probad otra red.", "w.wait": "Intentando contactar con la otra persona… El enlace directo aún no está activo. Mantén esta página abierta: sigue intentándolo hasta 3 minutos. Aseguraos de que el código de respuesta se ha pegado en el lado de quien invitó.",
   "e.peerClosed": "La otra persona ha cerrado la conexión",
   "e.protocol": "Violación del protocolo ({d}). Conexión interrumpida.",
   "e.commit": "La clave revelada no coincide con el compromiso: posible ataque. Conexión interrumpida.",
@@ -491,7 +492,7 @@ ru: {
   "log.title": "Технический журнал",
   "e.badCode": "Недопустимый код", "e.tooLong": "Код слишком длинный", "e.notInvite": "Это не код приглашения", "e.notReply": "Это не ответный код",
   "e.corrupt": "Код повреждён или неполон", "e.stun": "Недопустимый адрес STUN (должен начинаться с stun:)",
-  "e.connLost": "Соединение потеряно или невозможно ({s}). Если вы в разных сетях, убедитесь, что выбран режим «Интернет».",
+  "e.connLost": "Соединение потеряно или невозможно ({s}). Проверьте, что вы оба выбрали «Интернет». Обменивайтесь кодами быстро: ответ нужно вставить в течение пары минут. Некоторые сети (корпоративный, общественный или гостиничный Wi-Fi, некоторые мобильные операторы) блокируют прямые соединения: в этом случае попробуйте другую сеть.", "w.wait": "Пытаемся связаться с собеседником… Прямое соединение ещё не установлено. Не закрывайте страницу: попытки продолжаются до 3 минут. Убедитесь, что код ответа вставлен на стороне пригласившего.",
   "e.peerClosed": "Собеседник закрыл соединение",
   "e.protocol": "Нарушение протокола ({d}). Соединение прервано.",
   "e.commit": "Раскрытый ключ не соответствует обязательству: возможна атака. Соединение прервано.",
@@ -550,7 +551,7 @@ de: {
   "log.title": "Technisches Protokoll",
   "e.badCode": "Ungültiger Code", "e.tooLong": "Code zu lang", "e.notInvite": "Das ist kein Einladungscode", "e.notReply": "Das ist kein Antwortcode",
   "e.corrupt": "Code beschädigt oder unvollständig", "e.stun": "Ungültige STUN-Adresse (sie muss mit stun: beginnen)",
-  "e.connLost": "Verbindung verloren oder nicht möglich ({s}). Wenn Sie in verschiedenen Netzen sind, prüfen Sie, ob „Internet“ gewählt ist.",
+  "e.connLost": "Verbindung verloren oder nicht möglich ({s}). Prüfen Sie, ob Sie beide „Internet“ gewählt haben. Tauschen Sie die Codes zügig aus: Die Antwort sollte innerhalb weniger Minuten eingefügt werden. Manche Netze (Firmen-, öffentliches oder Hotel-WLAN, manche Mobilfunkanbieter) blockieren direkte Verbindungen: Versuchen Sie es dann in einem anderen Netz.", "w.wait": "Die andere Person wird gesucht… Die direkte Verbindung steht noch nicht. Lassen Sie diese Seite offen: Sie versucht es bis zu 3 Minuten lang weiter. Achten Sie darauf, dass der Antwortcode auf der Seite der einladenden Person eingefügt wurde.",
   "e.peerClosed": "Die andere Person hat die Verbindung geschlossen",
   "e.protocol": "Protokollverletzung ({d}). Verbindung abgebrochen.",
   "e.commit": "Der offengelegte Schlüssel passt nicht zur Festlegung: möglicher Angriff. Verbindung abgebrochen.",
@@ -609,6 +610,8 @@ class E extends Error { constructor(key, params){ super(key); this.key = key; th
 const proto = d => new E('e.protocol', { d });
 
 let pc = null, dc = null, role = null;
+let opened = false, graceTimer = null, heldCands = null;
+const GRACE_MS = 180000;
 let myKP = null, myPub = null, peerCommit = null, hsStep = null;
 let sendKey = null, recvKey = null, sendCtr = 0n, recvCtr = 0n;
 let sendChain = Promise.resolve(), recvChain = Promise.resolve();
@@ -653,6 +656,7 @@ function showErr(e){
 function fatal(e){ showErr(e); teardown(); }
 function teardown(){
   closed = true;
+  clearTimeout(graceTimer); clearTimeout(heldCands && heldCands.timer); heldCands = null; show('wait', false);
   try { dc && dc.close(); } catch {}
   try { pc && pc.close(); } catch {}
   sendKey = recvKey = myKP = null; incoming = pendingIncoming = null;
@@ -676,8 +680,19 @@ function iceServers(){
 function newPC(){
   const p = new RTCPeerConnection({ iceServers: iceServers(), iceCandidatePoolSize: 0 });
   p.onconnectionstatechange = () => {
-    log('l.conn', { s: p.connectionState });
-    if (['failed','closed'].includes(p.connectionState) && !closed) fatal(new E('e.connLost', { s: p.connectionState }));
+    const s = p.connectionState;
+    log('l.conn', { s });
+    if (closed) return;
+    if (s === 'connected'){ clearTimeout(graceTimer); graceTimer = null; show('wait', false); return; }
+    // Before the channel has ever opened, "failed" usually means the other person has not pasted
+    // the reply yet and the routers dropped the early checks. Keep the ICE agent alive so it can
+    // recover when the other side starts checking, instead of tearing everything down.
+    if (s === 'failed' && !opened){
+      setT($('wait'), 'w.wait'); show('wait');
+      if (!graceTimer) graceTimer = setTimeout(() => { if (!opened && !closed) fatal(new E('e.connLost', { s: p.connectionState })); }, GRACE_MS);
+      return;
+    }
+    if (s === 'failed' || s === 'closed') fatal(new E('e.connLost', { s }));
   };
   return p;
 }
@@ -687,6 +702,13 @@ function waitIce(p){
     const tm = setTimeout(res, 7000);
     p.addEventListener('icegatheringstatechange', () => { if (p.iceGatheringState === 'complete'){ clearTimeout(tm); res(); } });
   });
+}
+async function releaseCands(){
+  const h = heldCands; heldCands = null;
+  if (!h || closed || !pc) return;
+  clearTimeout(h.timer);
+  for (const c of h.list){ try { await pc.addIceCandidate({ candidate: c, sdpMid: h.mid, sdpMLineIndex: 0 }); } catch {} }
+  try { await pc.addIceCandidate({ candidate: '', sdpMid: h.mid, sdpMLineIndex: 0 }); } catch {}
 }
 function lockSettings(){ $('btnHost').disabled = $('btnGuest').disabled = $('stun').disabled = $('stunCustom').disabled = true; }
 
@@ -717,12 +739,19 @@ async function answerGuest(){
   $('btnAnswer').disabled = true; $('offerIn').readOnly = true;
   pc = newPC();
   pc.ondatachannel = e => { if (dc) return fatal(proto('unexpected channel')); setupDC(e.channel); };
-  await pc.setRemoteDescription({ type: 'offer', sdp });
+  // Hold back the host's candidates: connectivity checks would otherwise start now, and routers
+  // drop them until the host pastes our reply. Release them when the reply is copied (or after 20 s).
+  const mid = (sdp.match(/^a=mid:(\S+)/m) || [])[1] || '0';
+  const cands = [...sdp.matchAll(/^a=(candidate:[^\r\n]+)/gm)].map(m => m[1]);
+  const bare = sdp.replace(/^a=(candidate:|end-of-candidates)[^\n]*\n/gm, '');
+  await pc.setRemoteDescription({ type: 'offer', sdp: bare });
+  heldCands = { list: cands, mid, timer: null };
   await pc.setLocalDescription(await pc.createAnswer());
   await waitIce(pc);
   $('answerOut').value = await encodeCode('P2PA1.', pc.localDescription.sdp);
   show('answerBox');
   log('l.reply');
+  heldCands.timer = setTimeout(releaseCands, 20000);
 }
 
 /* ---------- data channel and handshake ---------- */
@@ -732,6 +761,7 @@ function setupDC(ch){
   dc.bufferedAmountLowThreshold = 1024 * 1024;
   hsStep = role === 'A' ? 'start' : 'await_commit';
   dc.onopen = () => {
+    opened = true; clearTimeout(graceTimer); graceTimer = null; show('wait', false);
     log('l.open');
     reportPath();
     if (role === 'A') recvChain = recvChain.then(hostBegin).catch(fatal);
@@ -966,7 +996,7 @@ $('btnConnect').onclick = guardSoft(connectHost);
 $('btnAnswer').onclick = guardSoft(answerGuest);
 $('copyOffer').onclick = guardSoft(() => copy($('copyOffer'), $('offerOut').value));
 $('copyLink').onclick = guardSoft(() => copy($('copyLink'), location.href.split('#')[0] + '#o=' + $('offerOut').value));
-$('copyAnswer').onclick = guardSoft(() => copy($('copyAnswer'), $('answerOut').value));
+$('copyAnswer').onclick = guardSoft(async () => { await copy($('copyAnswer'), $('answerOut').value); releaseCands(); });
 $('btnMatch').onclick = guard(async () => { $('btnMatch').disabled = $('btnNoMatch').disabled = true; okLocal = true; await sendCtrl({ t: 'verified' }); updateVerify(); });
 $('btnNoMatch').onclick = guard(async () => { try { await sendCtrl({ t: 'mismatch' }); } catch {} fatal(new E('e.youMismatch')); });
 $('btnAccept').onclick = guard(() => answerIncoming(true));

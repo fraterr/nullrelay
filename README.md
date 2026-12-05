@@ -33,6 +33,7 @@ No tool can promise total security. Know what this one does not cover:
 - **A compromised device or browser** (malware, a hostile extension) can read files before they are encrypted.
 - **You trust whoever serves the page.** See [Verifying the file](#verifying-the-file) below.
 - **Some networks block direct connections.** Strict or symmetric NATs and some corporate firewalls will prevent the two browsers from reaching each other.
+- **Exchange the codes promptly.** Until the inviter pastes the reply, routers drop the connection attempts. The page keeps trying for up to 3 minutes after the reply is copied, then gives up.
 - **Received files are held in memory** until saved. Files above 1–2 GB may fail, depending on the device.
 
 ## Connection modes
@@ -59,7 +60,7 @@ When you load the page from a website, you are trusting that host to serve the r
 Current SHA-256 of `index.html`:
 
 ```
-17018c045d50dc90b9239fb4ba6efc21422ea3d6df57c71f2e903b517c4200a1
+2a97a6937647c71e7bf6038479c5b195f3bbf99da497ff4eb2faccabff615f00
 ```
 
 Check it with `sha256sum index.html` (Linux, Git Bash), `shasum -a 256 index.html` (macOS), or `Get-FileHash index.html` (PowerShell).
